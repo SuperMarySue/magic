@@ -1,0 +1,17 @@
+{
+  "name": "eternal-guardian",
+  "version": "1.0.0",
+  "description": "Eternal Guardian - A 2D Magic Defense Game",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "npx http-server -p 8080 -c-1",
+    "dev": "npx live-server --port=8080"
+  },
+  "dependencies": {
+    "phaser": "^3.70.0"
+  },
+  "devDependencies": {
+    "http-server": "^14.1.1",
+    "live-server": "^1.2.2"
+  }
+}
