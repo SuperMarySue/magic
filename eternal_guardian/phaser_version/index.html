@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>永恒守护者 - Eternal Guardian</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background: #000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            font-family: Arial, sans-serif;
+            overflow: hidden;
+        }
+        
+        #game-container {
+            position: relative;
+        }
+        
+        canvas {
+            display: block;
+            box-shadow: 0 0 20px rgba(0, 255, 200, 0.3);
+        }
+        
+        #loading {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: #0ff;
+            font-size: 24px;
+            text-align: center;
+        }
+        
+        .loading-spinner {
+            width: 50px;
+            height: 50px;
+            border: 3px solid #0ff;
+            border-top-color: transparent;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 20px auto;
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        
+        #instructions {
+            position: absolute;
+            bottom: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: #fff;
+            font-size: 12px;
+            text-align: center;
+            opacity: 0.7;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body>
+    <div id="game-container">
+        <div id="loading">
+            <div>正在加载永恒守护者...</div>
+            <div class="loading-spinner"></div>
+        </div>
+        <div id="instructions">
+            WASD/方向键移动 | 鼠标左键施法 | 右键护盾 | Shift闪现 | E交互 | ESC暂停
+        </div>
+    </div>
+    
+    <!-- Phaser 3 CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/phaser@3.70.0/dist/phaser.min.js"></script>
+    
+    <!-- 游戏脚本 -->
+    <script src="src/config.js"></script>
+    <script src="src/utils/ParticleSystem.js"></script>
+    <script src="src/utils/WeatherSystem.js"></script>
+    <script src="src/entities/Mage.js"></script>
+    <script src="src/entities/Crystal.js"></script>
+    <script src="src/entities/Enemy.js"></script>
+    <script src="src/entities/Spell.js"></script>
+    <script src="src/systems/GameState.js"></script>
+    <script src="src/scenes/BootScene.js"></script>
+    <script src="src/scenes/TitleScene.js"></script>
+    <script src="src/scenes/GameScene.js"></script>
+    <script src="src/scenes/UIScene.js"></script>
+    <script src="src/main.js"></script>
+</body>
+</html>
