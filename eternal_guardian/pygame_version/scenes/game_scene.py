@@ -50,6 +50,9 @@ class GameScene:
         # 初始化
         self._init_game()
         
+        # 直接进入游戏状态（跳过标题画面，便于测试）
+        self.state_manager.change_state(GameState.PLAYING)
+        
     def _init_game(self):
         """初始化游戏"""
         region = self.region_manager.get_current_region()
@@ -57,7 +60,7 @@ class GameScene:
         # 创建法师
         self.mage = Mage(region['width'] // 2, region['height'] // 2)
         
-        # 创建核心水晶
+        # 创建核心水晶dhttps://github.com/SuperMarySue/magic
         self.crystal = Crystal(region['width'] // 2, region['height'] // 2 - 200)
         
         # 生成障碍物
@@ -151,7 +154,7 @@ class GameScene:
         if self.state_manager.get_state() != GameState.PLAYING:
             return
             
-        if button == CONTROLS['cast_main']:  # 左键 - 施法
+        if button == CONTROLS['cast_main_button']:  # 左键 - 施法
             mouse_pos = pygame.mouse.get_pos()
             world_x = mouse_pos[0] + self.camera_x
             world_y = mouse_pos[1] + self.camera_y
@@ -248,8 +251,8 @@ class GameScene:
         # 更新波次
         self.wave_manager.update(dt, self._spawn_enemy)
         
-        # 检查游戏结束
-        if self.crystal.health <= 0:
+        # 检查游戏结束 - 水晶或法师死亡
+        if self.crystal.health <= 0 or self.mage.health <= 0:
             self.state_manager.change_state(GameState.GAME_OVER)
             
         # 检查区域完成

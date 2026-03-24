@@ -220,8 +220,9 @@ class UIManager:
         pygame.draw.circle(surface, border_color, (x, y), size // 2, 3)
         
         # 冷却指示
+        from config import SPELLS
         if spell_type in mage.spell_cooldowns and mage.spell_cooldowns[spell_type] > 0:
-            cooldown_pct = mage.spell_cooldowns[spell_type] / mage.config['cooldown']
+            cooldown_pct = mage.spell_cooldowns[spell_type] / SPELLS[spell_type]['cooldown']
             self._draw_cooldown_overlay(surface, x, y, size // 2, cooldown_pct)
         elif spell_type == 'dash' and mage.dash_cooldown > 0:
             cooldown_pct = mage.dash_cooldown / mage.dash_cooldown_max

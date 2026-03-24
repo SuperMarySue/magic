@@ -231,14 +231,18 @@ UI = {
 }
 
 # 控制键位
+# 注意：pygame.mouse.get_pressed() 返回的元组索引是 0（左键）, 1（中键）, 2（右键）
 CONTROLS = {
     'up': [pygame.K_w, pygame.K_UP],
     'down': [pygame.K_s, pygame.K_DOWN],
     'left': [pygame.K_a, pygame.K_LEFT],
     'right': [pygame.K_d, pygame.K_RIGHT],
-    'cast_main': 0,  # 鼠标左键
-    'cast_shield': 2,  # 鼠标右键
+    'cast_main': 0,  # 鼠标左键 (get_pressed 索引)
+    'cast_shield': 2,  # 鼠标右键 (get_pressed 索引)
     'dash': pygame.K_LSHIFT,
     'interact': pygame.K_e,
     'pause': pygame.K_ESCAPE,
+    # 用于事件判断的按钮值
+    'cast_main_button': pygame.BUTTON_LEFT,  # 鼠标左键 (事件值)
+    'cast_shield_button': pygame.BUTTON_RIGHT,  # 鼠标右键 (事件值)
 }

@@ -4,7 +4,7 @@
 import pygame
 import math
 import random
-from config import ENEMIES, COLORS
+from config import ENEMIES, COLORS, SPELLS
 
 
 class Enemy:
@@ -375,5 +375,4 @@ class Enemy:
                            (x, y), (int(tx), int(ty)), 4)
 
 
-# 导入SPELLS用于减速效果
-from config import SPELLS
+
